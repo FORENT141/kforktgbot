@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Card Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .card-container {
+            perspective: 1000px;
+        }
+        
+        .card {
+            width: 400px;
+            height: 250px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+        }
+        
+        .chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+            border-radius: 8px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .chip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: #cc8800;
+        }
+        
+        .card-number {
+            font-size: 24px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .card-holder {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .card-holder span {
+            display: block;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+        
+        .card-expiry {
+            text-align: right;
+        }
+        
+        .card-expiry span {
+            display: block;
+            font-size: 10px;
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+        
+        .card-expiry .date {
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+        
+        .visa-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 40px;
+            font-weight: bold;
+            font-style: italic;
+            color: #1a1f71;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.1);
+        }
+        
+        .visa-logo span {
+            color: white;
+        }
+        
+        .card-network {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <div class="visa-logo">VISA</div>
+            <div class="chip"></div>
+            <div class="card-number">**** **** **** ****</div>
+            <div class="card-info">
+                <div class="card-holder">
+                    <span>CARD HOLDER</span>
+                    YOUR NAME
+                </div>
+                <div class="card-expiry">
+                    <span>EXPIRES</span>
+                    <div class="date">MM/YY</div>
+                </div>
+            </div>
+            <div class="card-network">VISA ELECTRON</div>
+        </div>
+    </div>
+</body>
+</html>
