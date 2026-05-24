@@ -23,7 +23,8 @@ class KworkParser:
             return
         try:
             self.playwright = await async_playwright().start()
-            self.browser = await self.playwright.webkit.launch(headless=True)
+            # Используем chromium вместо webkit для лучшей совместимости
+            self.browser = await self.playwright.chromium.launch(headless=True)
             self.page = await self.browser.new_page()
             self.page.set_default_timeout(30000)
             self._initialized = True

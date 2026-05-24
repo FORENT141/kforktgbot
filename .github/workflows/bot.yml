@@ -22,7 +22,7 @@ jobs:
         pip install -r requirements.txt
     
     - name: Install Playwright browsers
-      run: playwright install webkit
+      run: playwright install chromium
     
     - name: Run bot
       env:
